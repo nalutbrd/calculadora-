@@ -13,125 +13,217 @@ Descrição: Calculadora estilizada para portfólio, cores em tons de verde clar
 
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Calculadora — Portfólio</title>
+  <title>Calculadora </title>
   <meta name="description" content="Calculadora estilosa para portfólio — verde claro e bege." />
   <style>
     /* VARIABLES */
-    :root{
-      --bg: #f6f4ef; /* bege claro */
+    :root {
+      --bg: #f6f4ef;
+      /* bege claro */
       --card: #ffffff;
-      --muted: #e9efe8; /* verde super claro */
-      --accent: #9fcf9a; /* verde médio */
-      --dark-accent: #6aa86a; /* verde escuro */
-      --text: #274034; /* quase escuro para contraste */
-      --glass: rgba(255,255,255,0.6);
-      --shadow: 0 8px 24px rgba(39,64,52,0.08);
+      --muted: #e9efe8;
+      /* verde super claro */
+      --accent: #9fcf9a;
+      /* verde médio */
+      --dark-accent: #6aa86a;
+      /* verde escuro */
+      --text: #274034;
+      /* quase escuro para contraste */
+      --glass: rgba(255, 255, 255, 0.6);
+      --shadow: 0 8px 24px rgba(39, 64, 52, 0.08);
       --radius: 18px;
       --gap: 12px;
     }
 
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
       font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-      background: linear-gradient(180deg,var(--bg),#f1efea);
-      color:var(--text);
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:40px;
+      background: linear-gradient(180deg, var(--bg), #f1efea);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
     }
 
     /* Container */
-    .wrap{
-      width:100%;
-      max-width:420px;
-      background:linear-gradient(180deg, rgba(255,255,255,0.8), var(--card));
-      border-radius:calc(var(--radius) + 6px);
-      padding:22px;
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), var(--card));
+      border-radius: calc(var(--radius) + 6px);
+      padding: 22px;
       box-shadow: var(--shadow);
       backdrop-filter: blur(6px) saturate(110%);
-      border: 1px solid rgba(106,168,106,0.08);
+      border: 1px solid rgba(106, 168, 106, 0.08);
     }
 
-    header{
-      display:flex;
-      gap:14px;
-      align-items:center;
-      margin-bottom:16px;
+    header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
     }
-    .logo{
-      width:56px;height:56px;border-radius:12px;
-      background:linear-gradient(135deg, var(--muted), var(--accent));
-      display:flex;align-items:center;justify-content:center;
-      box-shadow: 0 6px 18px rgba(102,139,109,0.12);
-      font-weight:700;color:var(--dark-accent);
-      font-size:20px;
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--muted), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(102, 139, 109, 0.12);
+      font-weight: 700;
+      color: var(--dark-accent);
+      font-size: 20px;
     }
-    h1{font-size:18px;margin:0}
-    p.lead{margin:0;font-size:12px;color:rgba(39,64,52,0.7)}
+
+    h1 {
+      font-size: 18px;
+      margin: 0
+    }
+
+    p.lead {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(39, 64, 52, 0.7)
+    }
 
     /* Display */
-    .display{
-      margin-top:10px;
-      background:linear-gradient(180deg, rgba(154,209,154,0.08), rgba(255,255,255,0.4));
-      border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;
-      border:1px solid rgba(106,168,106,0.06);
+    .display {
+      margin-top: 10px;
+      background: linear-gradient(180deg, rgba(154, 209, 154, 0.08), rgba(255, 255, 255, 0.4));
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid rgba(106, 168, 106, 0.06);
     }
-    .history{
-      font-size:13px;color:rgba(39,64,52,0.45);min-height:18px;word-break:break-all;
+
+    .history {
+      font-size: 13px;
+      color: rgba(39, 64, 52, 0.45);
+      min-height: 18px;
+      word-break: break-all;
     }
-    .output{
-      font-size:28px;font-weight:600;color:var(--text);text-align:right;
+
+    .output {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
     }
 
     /* keypad */
-    .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:14px}
-    button.key{
-      border:0;padding:16px;border-radius:12px;font-size:18px;font-weight:600;cursor:pointer;
-      box-shadow: 0 6px 14px rgba(39,64,52,0.04);
-      transition:transform .12s ease, box-shadow .12s ease;
-      background:linear-gradient(180deg,var(--card),var(--muted));
-      color:var(--text);
-      border:1px solid rgba(39,64,52,0.04);
-      user-select:none;
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gap);
+      margin-top: 14px
     }
-    button.key:active{transform:translateY(2px)}
+
+    button.key {
+      border: 0;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(39, 64, 52, 0.04);
+      transition: transform .12s ease, box-shadow .12s ease;
+      background: linear-gradient(180deg, var(--card), var(--muted));
+      color: var(--text);
+      border: 1px solid rgba(39, 64, 52, 0.04);
+      user-select: none;
+    }
+
+    button.key:active {
+      transform: translateY(2px)
+    }
 
     /* special keys */
-    .op{background:linear-gradient(180deg,var(--accent),var(--dark-accent));color:white}
-    .wide{grid-column:span 2}
-    .fn{background:linear-gradient(180deg,#fff, #f8f6f2);color:var(--dark-accent);font-weight:700}
+    .op {
+      background: linear-gradient(180deg, var(--accent), var(--dark-accent));
+      color: white
+    }
+
+    .wide {
+      grid-column: span 2
+    }
+
+    .fn {
+      background: linear-gradient(180deg, #fff, #f8f6f2);
+      color: var(--dark-accent);
+      font-weight: 700
+    }
 
     /* small helper row */
-    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-    .theme-note{font-size:12px;color:rgba(39,64,52,0.5)}
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .theme-note {
+      font-size: 12px;
+      color: rgba(39, 64, 52, 0.5)
+    }
 
     /* responsive */
-    @media (max-width:420px){
-      .wrap{padding:16px;border-radius:14px}
-      .logo{width:48px;height:48px;font-size:18px}
-      .output{font-size:24px}
-      button.key{padding:12px;font-size:16px}
+    @media (max-width:420px) {
+      .wrap {
+        padding: 16px;
+        border-radius: 14px
+      }
+
+      .logo {
+        width: 48px;
+        height: 48px;
+        font-size: 18px
+      }
+
+      .output {
+        font-size: 24px
+      }
+
+      button.key {
+        padding: 12px;
+        font-size: 16px
+      }
     }
 
     /* subtle focus for accessibility */
-    button.key:focus{outline:3px solid rgba(159,207,154,0.22)}
+    button.key:focus {
+      outline: 3px solid rgba(159, 207, 154, 0.22)
+    }
   </style>
 </head>
+
 <body>
   <main class="wrap" role="application" aria-label="Calculadora de Portfólio">
     <header>
       <div class="logo">CF</div>
       <div>
-        <h1>Calculadora — Portfólio</h1>
-        <p class="lead">Design limpo em tons verdes e bege — ideal para mostrar front-end.</p>
+        <h1>Calculadora </h1>
+        <p class="lead"></p>
       </div>
     </header>
 
@@ -167,65 +259,65 @@ Descrição: Calculadora estilizada para portfólio, cores em tons de verde clar
     </div>
 
     <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">
-      <div class="theme-note">Tema: Verde claro &amp; Bege</div>
-      <div style="font-size:12px;color:rgba(39,64,52,0.55)">Feito para portfólio</div>
+      <div class="theme-note"></div>
+      <div style="font-size:12px;color:rgba(39,64,52,0.55)"></div>
     </div>
   </main>
 
   <script>
-    (function(){
+    (function () {
       const display = document.getElementById('display');
       const historyEl = document.getElementById('history');
       let current = '';
       let lastExpression = '';
 
-      function update(){
+      function update() {
         display.textContent = current === '' ? '0' : current;
         historyEl.textContent = lastExpression || '\u00A0';
       }
 
-      function safeEval(expr){
+      function safeEval(expr) {
         // Apenas operadores simples permitidos
-        if(!/^[0-9+\-*/%.() \t]+$/.test(expr)) return 'Erro';
-        try{
+        if (!/^[0-9+\-*/%.() \t]+$/.test(expr)) return 'Erro';
+        try {
           // Evitar avaliação perigosa: usar Function
           // Substituir % por /100 para suporte simples
           const clean = expr.replace(/%/g, '/100');
           // eslint-disable-next-line no-new-func
-          const result = Function('return ('+clean+')')();
-          if(result === Infinity || Number.isNaN(result)) return 'Erro';
+          const result = Function('return (' + clean + ')')();
+          if (result === Infinity || Number.isNaN(result)) return 'Erro';
           return result;
-        }catch(e){
+        } catch (e) {
           return 'Erro';
         }
       }
 
-      document.querySelectorAll('button.key').forEach(btn=>{
-        btn.addEventListener('click', ()=>{
+      document.querySelectorAll('button.key').forEach(btn => {
+        btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-value');
           const action = btn.getAttribute('data-action');
 
-          if(action === 'clear'){
+          if (action === 'clear') {
             current = '';
             lastExpression = '';
             update();
             return;
           }
 
-          if(action === 'del'){
-            current = current.slice(0,-1);
+          if (action === 'del') {
+            current = current.slice(0, -1);
             update();
             return;
           }
 
-          if(action === 'percent'){
+          if (action === 'percent') {
             // transforma último número em percentual do total ou adiciona % literal
             // simplificação: acrescenta % que será tratado na avaliação
             current += '%'; update(); return;
           }
 
-          if(action === 'equals'){
-            if(current.trim() === '') return;
+          if (action === 'equals') {
+            if (current.trim() === '') return;
             lastExpression = current;
             const res = safeEval(current);
             current = String(res);
@@ -234,13 +326,13 @@ Descrição: Calculadora estilizada para portfólio, cores em tons de verde clar
           }
 
           // valor normal (número ou operador)
-          if(val){
+          if (val) {
             // evitar dois operadores seguidos (com exceção do ponto)
-            const operators = ['+','-','*','/'];
+            const operators = ['+', '-', '*', '/'];
             const last = current.slice(-1);
-            if(operators.includes(val) && operators.includes(last)){
+            if (operators.includes(val) && operators.includes(last)) {
               // substitui operador atual pelo novo
-              current = current.slice(0,-1) + val;
+              current = current.slice(0, -1) + val;
             } else {
               current += val;
             }
@@ -250,14 +342,14 @@ Descrição: Calculadora estilizada para portfólio, cores em tons de verde clar
       });
 
       // Atalhos de teclado
-      window.addEventListener('keydown', (e)=>{
+      window.addEventListener('keydown', (e) => {
         const key = e.key;
-        if((/^[0-9]$/.test(key)) || ['+','-','*','/','.','%','(',')'].includes(key)){
+        if ((/^[0-9]$/.test(key)) || ['+', '-', '*', '/', '.', '%', '(', ')'].includes(key)) {
           e.preventDefault(); current += key; update(); return;
         }
-        if(key === 'Enter') { e.preventDefault(); document.querySelector('[data-action="equals"]').click(); }
-        if(key === 'Backspace'){ e.preventDefault(); document.querySelector('[data-action="del"]').click(); }
-        if(key.toLowerCase() === 'c') { e.preventDefault(); document.querySelector('[data-action="clear"]').click(); }
+        if (key === 'Enter') { e.preventDefault(); document.querySelector('[data-action="equals"]').click(); }
+        if (key === 'Backspace') { e.preventDefault(); document.querySelector('[data-action="del"]').click(); }
+        if (key.toLowerCase() === 'c') { e.preventDefault(); document.querySelector('[data-action="clear"]').click(); }
       });
 
       // inicializa
@@ -265,4 +357,5 @@ Descrição: Calculadora estilizada para portfólio, cores em tons de verde clar
     })();
   </script>
 </body>
+
 </html>
